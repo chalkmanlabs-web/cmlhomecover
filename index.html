@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CML Home Cover — thoughtful protection for your home, belongings and peace of mind. Request a home cover quote today.">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>CML Home Cover | Protect What Makes a House Home</title>
+  <style>
+    :root {
+      --gold: #d9a64f;
+      --gold-dark: #a8752d;
+      --ink: #24272b;
+      --muted: #687078;
+      --cream: #f8f6f1;
+      --white: #fff;
+      --line: #e9e4da;
+      --navy: #202b35;
+      --shadow: 0 18px 50px rgba(34, 39, 43, .09);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar { background: var(--navy); color: #e9edf0; font-size: .84rem; }
+    .topbar-inner { min-height: 38px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .topbar a { color: #f1c77d; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(233,228,218,.8); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand img { display: block; width: 208px; max-height: 68px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: .94rem; color: #4e555b; }
+    .nav-links a:hover { color: var(--gold-dark); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 13px 21px; border-radius: 999px; border: 1px solid transparent; font-weight: 700; font-size: .92rem; transition: .2s ease; cursor: pointer; }
+    .btn-primary { color: #241d12; background: var(--gold); box-shadow: 0 8px 20px rgba(217,166,79,.23); }
+    .btn-primary:hover { background: #e6b765; transform: translateY(-2px); }
+    .btn-outline { border-color: #d8d1c5; background: transparent; color: var(--ink); }
+    .btn-outline:hover { border-color: var(--gold-dark); color: var(--gold-dark); }
+    .menu-toggle { display: none; border: 0; background: transparent; font-size: 1.6rem; cursor: pointer; color: var(--ink); }
+    .hero { position: relative; overflow: hidden; background: var(--cream); }
+    .hero::before { content: ""; position: absolute; width: 540px; height: 540px; border: 1px solid rgba(217,166,79,.25); border-radius: 50%; right: -160px; top: -240px; box-shadow: 0 0 0 45px rgba(217,166,79,.035), 0 0 0 90px rgba(217,166,79,.025); }
+    .hero-grid { min-height: 610px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; padding-top: 58px; padding-bottom: 68px; position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold-dark); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    h1 { font-size: clamp(2.8rem, 5.4vw, 5rem); line-height: 1.04; letter-spacing: -.055em; margin: 20px 0 22px; font-weight: 750; max-width: 650px; }
+    h1 span { color: var(--gold-dark); }
+    .hero-copy { color: var(--muted); font-size: 1.12rem; max-width: 540px; margin: 0 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .trust-line { display: flex; align-items: center; gap: 11px; color: #777d81; font-size: .83rem; margin-top: 28px; }
+    .trust-icon { width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center; background: #efe5d2; color: var(--gold-dark); font-weight: 900; }
+    .hero-art { position: relative; min-height: 430px; display: grid; place-items: center; }
+    .house-card { position: relative; width: min(100%, 470px); aspect-ratio: 1.08; border-radius: 28px; overflow: hidden; background: linear-gradient(145deg, #e8d6b8, #c9b18c 58%, #9b927f); box-shadow: var(--shadow); }
+    .house-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,39,46,.02), rgba(29,39,46,.28)); }
+    .sun { position: absolute; width: 95px; height: 95px; border-radius: 50%; background: rgba(255,244,214,.78); top: 55px; right: 62px; }
+    .land { position: absolute; bottom: -35px; width: 120%; height: 43%; left: -10%; background: #78806c; border-radius: 50% 50% 0 0; }
+    .house { position: absolute; z-index: 2; width: 58%; height: 53%; bottom: 22%; left: 21%; }
+    .roof { position: absolute; top: 0; left: 2%; width: 96%; height: 42%; background: #8e6540; clip-path: polygon(50% 0,100% 100%,0 100%); }
+    .walls { position: absolute; left: 12%; right: 12%; top: 34%; bottom: 0; background: #f4ead7; border-radius: 3px 3px 0 0; box-shadow: inset -12px 0 rgba(170,143,106,.13); }
+    .door { position: absolute; z-index: 3; bottom: 0; left: 41%; width: 20%; height: 54%; background: #8e6540; border-radius: 34px 34px 0 0; }
+    .window { position: absolute; z-index: 3; top: 48%; width: 16%; height: 17%; background: #a9c3c6; border: 5px solid #fff8e9; }
+    .window.one { left: 23%; } .window.two { right: 23%; }
+    .floating-note { position: absolute; z-index: 5; left: -24px; bottom: 38px; display: flex; align-items: center; gap: 13px; background: white; border-radius: 15px; padding: 15px 18px; box-shadow: var(--shadow); }
+    .note-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #f6ecd9; color: var(--gold-dark); font-size: 1.3rem; }
+    .floating-note strong { display: block; font-size: .91rem; }
+    .floating-note small { color: var(--muted); font-size: .76rem; }
+    .section { padding: 94px 0; }
+    .section-heading { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .section-heading h2 { font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -.04em; line-height: 1.12; margin: 14px 0; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .coverage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .coverage-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; background: white; transition: .22s ease; }
+    .coverage-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #e1c38f; }
+    .coverage-icon { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; background: #f7efdf; color: var(--gold-dark); font-size: 1.45rem; margin-bottom: 22px; }
+    .coverage-card h3 { margin: 0 0 9px; font-size: 1.12rem; }
+    .coverage-card p { color: var(--muted); margin: 0; font-size: .93rem; }
+    .split { background: var(--cream); }
+    .split-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 75px; align-items: center; }
+    .split-visual { min-height: 410px; border-radius: 26px; background: linear-gradient(140deg, #e8dcc8, #cbb895); position: relative; overflow: hidden; }
+    .split-visual::before { content: ""; position: absolute; width: 320px; height: 320px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; left: -80px; top: -90px; box-shadow: 0 0 0 35px rgba(255,255,255,.10), 0 0 0 70px rgba(255,255,255,.08); }
+    .shield { position: absolute; width: 190px; height: 220px; left: 50%; top: 50%; transform: translate(-50%,-50%); background: rgba(255,255,255,.72); clip-path: path("M95 0 L180 34 L170 130 Q155 185 95 220 Q35 185 20 130 L10 34 Z"); display: grid; place-items: center; color: var(--gold-dark); font-size: 4rem; }
+    .split-copy h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); line-height: 1.12; letter-spacing: -.04em; margin: 15px 0; }
+    .split-copy > p { color: var(--muted); }
+    .benefits { list-style: none; padding: 0; margin: 25px 0 30px; display: grid; gap: 14px; }
+    .benefits li { display: flex; gap: 12px; align-items: flex-start; color: #4f575d; }
+    .check { flex: 0 0 23px; height: 23px; border-radius: 50%; background: #e9dfcc; color: var(--gold-dark); display: grid; place-items: center; font-size: .8rem; font-weight: 900; margin-top: 1px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: step; }
+    .step { position: relative; padding: 8px 8px 8px 0; }
+    .step-number { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: white; font-weight: 800; margin-bottom: 20px; }
+    .step h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .cta-band { background: var(--navy); color: white; padding: 62px 0; }
+    .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 35px; }
+    .cta-inner h2 { font-size: clamp(1.8rem, 3.5vw, 2.7rem); line-height: 1.12; letter-spacing: -.04em; margin: 0 0 10px; }
+    .cta-inner p { margin: 0; color: #c5cdd2; }
+    .faq-list { max-width: 800px; margin: 0 auto; display: grid; gap: 12px; }
+    details { border: 1px solid var(--line); border-radius: 13px; padding: 18px 21px; background: white; }
+    summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 15px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold-dark); font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 13px 0 0; color: var(--muted); font-size: .93rem; }
+    .contact { background: var(--cream); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: start; }
+    .contact-copy h2 { font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1.12; letter-spacing: -.04em; margin: 14px 0; }
+    .contact-copy p { color: var(--muted); }
+    .contact-detail { display: flex; align-items: center; gap: 13px; margin-top: 23px; }
+    .contact-detail .coverage-icon { margin: 0; width: 44px; height: 44px; font-size: 1.1rem; }
+    .contact-detail small { display: block; color: var(--muted); }
+    .contact-form { padding: 30px; border-radius: 20px; background: white; box-shadow: var(--shadow); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    label { display: block; font-size: .84rem; font-weight: 700; margin: 0 0 7px; }
+    input, select, textarea { width: 100%; padding: 13px 14px; border: 1px solid #dedbd4; border-radius: 10px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; margin-bottom: 17px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold-dark); box-shadow: 0 0 0 3px rgba(217,166,79,.14); }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-note { font-size: .77rem; color: var(--muted); margin: 12px 0 0; }
+    footer { background: #18232c; color: #d5dce0; padding: 48px 0 22px; }
+    .footer-main { display: flex; justify-content: space-between; gap: 35px; padding-bottom: 34px; }
+    .footer-brand img { width: 190px; background: white; padding: 6px; border-radius: 5px; }
+    .footer-brand p { max-width: 320px; color: #aeb9bf; font-size: .9rem; }
+    .footer-links h4 { margin: 0 0 13px; color: white; }
+    .footer-links a { display: block; color: #aeb9bf; font-size: .9rem; margin: 8px 0; }
+    .footer-links a:hover { color: #f1c77d; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.12); padding-top: 18px; color: #93a0a8; font-size: .78rem; display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 850px) {
+      .nav-links { gap: 17px; }
+      .hero-grid { gap: 25px; min-height: 550px; }
+      .split-grid, .contact-grid { gap: 35px; }
+      .coverage-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 540px); }
+      .topbar-inner { justify-content: center; }
+      .topbar-inner span:first-child { display: none; }
+      .nav { min-height: 70px; }
+      .brand img { width: 165px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 20px 22px 24px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 17px; }
+      .nav-links.open { display: flex; }
+      .nav-links .btn { width: 100%; }
+      .hero-grid { grid-template-columns: 1fr; padding-top: 55px; padding-bottom: 48px; }
+      h1 { font-size: clamp(2.65rem, 13vw, 4rem); }
+      .hero-art { min-height: 330px; margin: 8px 8px 0; }
+      .house-card { max-width: 390px; }
+      .floating-note { left: -8px; bottom: 18px; }
+      .section { padding: 70px 0; }
+      .coverage-grid, .steps, .split-grid, .contact-grid { grid-template-columns: 1fr; }
+      .split-visual { min-height: 300px; order: 2; }
+      .cta-inner, .footer-main, .copyright { flex-direction: column; align-items: flex-start; }
+      .cta-inner .btn { width: 100%; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .contact-form { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Home protection made clearer.</span>
+      <span>Have a question? <a href="mailto:chalkmanlabs@gmail.com">chalkmanlabs@gmail.com</a></span>
+    </div>
+  </div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="CML Home Cover home">
+        <img src="data:image/png;base64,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" alt="CML Chalkman Labs logo">
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#cover" onclick="closeMenu()">Our Cover</a>
+        <a href="#why-us" onclick="closeMenu()">Why CML</a>
+        <a href="#process" onclick="closeMenu()">How It Works</a>
+        <a href="#faq" onclick="closeMenu()">FAQs</a>
+        <a class="btn btn-primary" href="#contact" onclick="closeMenu()">Get a Quote <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">CML Home Cover</span>
+          <h1>Protect what makes a house <span>home.</span></h1>
+          <p class="hero-copy">Your home is more than walls and a roof. It is where life happens. Explore home protection options designed to help safeguard your property and the things that matter inside it.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request a Quote <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#cover">Explore Cover</a>
+          </div>
+          <div class="trust-line"><span class="trust-icon">✓</span><span>Clear information. Helpful guidance. A home-first approach.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a home">
+          <div class="house-card">
+            <div class="sun"></div><div class="land"></div>
+            <div class="house"><div class="roof"></div><div class="walls"></div><div class="door"></div><div class="window one"></div><div class="window two"></div></div>
+          </div>
+          <div class="floating-note"><div class="note-icon">⌂</div><div><strong>Your home, your peace of mind</strong><small>Start with the right cover</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cover">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Explore your options</span>
+          <h2>Cover for the place you call home</h2>
+          <p>Home insurance can be arranged around different risks and needs. These are common areas to discuss when choosing a policy; availability, limits and exclusions depend on the insurer and policy wording.</p>
+        </div>
+        <div class="coverage-grid">
+          <article class="coverage-card"><div class="coverage-icon">⌂</div><h3>Building Cover</h3><p>Explore protection for the physical structure of your home, including eligible permanent fixtures and fittings.</p></article>
+          <article class="coverage-card"><div class="coverage-icon">▤</div><h3>Home Contents</h3><p>Consider cover for eligible household belongings such as furniture, appliances, electronics and personal possessions.</p></article>
+          <article class="coverage-card"><div class="coverage-icon">♧</div><h3>Fire &amp; Related Risks</h3><p>Ask about protection against fire and other insured events specified in the policy wording.</p></article>
+          <article class="coverage-card"><div class="coverage-icon">☂</div><h3>Weather-Related Events</h3><p>Find out whether events such as storms, flooding or water damage can be included and what conditions apply.</p></article>
+          <article class="coverage-card"><div class="coverage-icon">◇</div><h3>Theft &amp; Burglary</h3><p>Discuss cover for loss or damage caused by theft or attempted burglary, subject to policy requirements.</p></article>
+          <article class="coverage-card"><div class="coverage-icon">＋</div><h3>Personal Liability</h3><p>Ask whether liability protection is available for specified accidental injury or property damage claims involving others.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split" id="why-us">
+      <div class="container split-grid">
+        <div class="split-visual" aria-hidden="true"><div class="shield">✓</div></div>
+        <div class="split-copy">
+          <span class="eyebrow">A simpler way to get started</span>
+          <h2>Home cover should feel straightforward.</h2>
+          <p>Choosing insurance can feel complicated. CML Home Cover aims to make the first step easier by helping you understand the options and the questions to ask before choosing a policy.</p>
+          <ul class="benefits">
+            <li><span class="check">✓</span><span><strong>Understand your needs</strong><br>Tell us about your property and what you want to protect.</span></li>
+            <li><span class="check">✓</span><span><strong>Explore suitable options</strong><br>Review available cover, limits, excesses and exclusions before deciding.</span></li>
+            <li><span class="check">✓</span><span><strong>Make an informed choice</strong><br>Know who underwrites the policy and how claims are handled.</span></li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Talk to CML Home Cover →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Getting started</span>
+          <h2>Three simple steps</h2>
+          <p>Start a conversation and get the information you need to consider your home cover.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number">01</div><h3>Tell us about your home</h3><p>Share the property location, type of home and the protection you are looking for.</p></article>
+          <article class="step"><div class="step-number">02</div><h3>Review your options</h3><p>Discuss the available policy options, insured values, premiums, excesses and exclusions.</p></article>
+          <article class="step"><div class="step-number">03</div><h3>Choose with confidence</h3><p>Review the final policy documents and confirm the insurer, cover start date and claims process.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div><h2>Ready to take the next step?</h2><p>Tell us what you would like to protect. We’ll be glad to hear from you.</p></div>
+        <a class="btn btn-primary" href="mailto:chalkmanlabs@gmail.com?subject=Home%20Cover%20Enquiry">Email Us Today ↗</a>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Good to know</span>
+          <h2>Frequently asked questions</h2>
+          <p>Some helpful starting points when considering home insurance.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>What is home insurance?</summary><p>Home insurance is a policy that may protect a home’s building, contents or both against specified insured events. The exact protection depends on the policy schedule, wording, limits, conditions and exclusions.</p></details>
+          <details><summary>Can I insure the building and its contents?</summary><p>Some policies offer building cover, contents cover or a combination. Tell us what you need so the available options can be explained.</p></details>
+          <details><summary>How is the value of my home or contents determined?</summary><p>Building sums insured are generally based on an appropriate reinstatement or rebuilding value, not simply the property's market price. Contents values should reflect the cost of replacing eligible items. Confirm the valuation basis with the insurer.</p></details>
+          <details><summary>What information should I prepare for a quote?</summary><p>It helps to have the property location, type and use, approximate building or contents values, security details and the cover you are interested in. Additional information may be requested by the insurer.</p></details>
+          <details><summary>How do I make a claim?</summary><p>Follow the claims instructions in your policy documents and notify the insurer or claims administrator as soon as required. Keep relevant records and evidence, and contact CML Home Cover if you need help understanding the next steps.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Let's talk</span>
+          <h2>Let's find the right way to protect your home.</h2>
+          <p>Send us a message with a few details about your property and the cover you are considering. We’ll get back to you by email.</p>
+          <div class="contact-detail"><div class="coverage-icon">✉</div><div><small>Email us</small><strong><a href="mailto:chalkmanlabs@gmail.com">chalkmanlabs@gmail.com</a></strong></div></div>
+          <div class="contact-detail"><div class="coverage-icon">⌂</div><div><small>Company</small><strong>CML Home Cover</strong></div></div>
+        </div>
+        <form class="contact-form" onsubmit="sendEnquiry(event)">
+          <div class="form-row">
+            <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Full name" required></div>
+            <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="form-row">
+            <div><label for="property">Property type</label><select id="property" name="property"><option value="">Select property type</option><option>Detached house</option><option>Apartment</option><option>Maisonette / townhouse</option><option>Other</option></select></div>
+            <div><label for="interest">Cover you’re interested in</label><select id="interest" name="interest"><option value="">Select cover type</option><option>Building cover</option><option>Contents cover</option><option>Building and contents</option><option>Not sure yet</option></select></div>
+          </div>
+          <label for="message">How can we help?</label>
+          <textarea id="message" name="message" placeholder="Tell us a little about your home and what you would like to protect."></textarea>
+          <button class="btn btn-primary" type="submit">Send Enquiry ↗</button>
+          <p class="form-note">This form opens your email app with your enquiry details. Please do not include sensitive personal or financial information.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="#home"><img src="data:image/png;base64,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" alt="CML Chalkman Labs logo"></a>
+          <p>Thoughtful home cover guidance to help you take the next step in protecting the place you call home.</p>
+        </div>
+        <div class="footer-links"><h4>Explore</h4><a href="#cover">Our Cover</a><a href="#why-us">Why CML</a><a href="#process">How It Works</a><a href="#faq">FAQs</a></div>
+        <div class="footer-links"><h4>Get in touch</h4><a href="mailto:chalkmanlabs@gmail.com">chalkmanlabs@gmail.com</a><a href="#contact">Request a Quote</a></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> CML Home Cover. All rights reserved.</span><span>Cover is subject to insurer terms, conditions, limits and exclusions.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      const button = document.querySelector('.menu-toggle');
+      const open = nav.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      button.textContent = open ? '×' : '☰';
+    }
+    function closeMenu() {
+      const nav = document.getElementById('navLinks');
+      const button = document.querySelector('.menu-toggle');
+      nav.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', 'Open navigation');
+      button.textContent = '☰';
+    }
+    function sendEnquiry(event) {
+      event.preventDefault();
+      const form = event.target;
+      const data = new FormData(form);
+      const subject = encodeURIComponent('Home Cover Enquiry — ' + (data.get('name') || 'Website visitor'));
+      const body = encodeURIComponent(
+        'Name: ' + (data.get('name') || '') + '\n' +
+        'Email: ' + (data.get('email') || '') + '\n' +
+        'Property type: ' + (data.get('property') || 'Not specified') + '\n' +
+        'Cover interest: ' + (data.get('interest') || 'Not specified') + '\n\n' +
+        'Message:\n' + (data.get('message') || '')
+      );
+      window.location.href = 'mailto:chalkmanlabs@gmail.com?subject=' + subject + '&body=' + body;
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
